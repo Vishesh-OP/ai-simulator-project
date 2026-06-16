@@ -1,5 +1,5 @@
 import streamlit as st
-from openai import OpenAI
+import google.generativeai as genai
 
 # ---------------------------------------------------
 # AI Interview Simulator
@@ -12,12 +12,14 @@ st.title("🎤 AI Interview Simulator")
 st.write("Practice interviews for any role. Get AI-generated questions and instant feedback on your answers.")
 
 # ---------------- API KEY ----------------
-api_key = st.sidebar.text_input("Enter your OpenAI API Key", type="password")
+api_key = st.sidebar.text_input("Enter your Gemini API Key", type="password")
 
 if api_key:
-    client = OpenAI(api_key=api_key)
+    genai.configure(api_key=api_key)
+    model = genai.GenerativeModel("gemini-2.0-flash")
 else:
-    st.warning("Please enter your OpenAI API key in the sidebar to use this app.")
+    st.warning("Please enter your Gemini API key in the sidebar to use this app.")
+    model = genai.GenerativeModel("gemini-2.0-flash")
     st.stop()
 
 # ---------------- SESSION STATE ----------------
@@ -43,12 +45,9 @@ Generate {num_questions} interview questions for the role of "{role}".
 Mix technical and behavioral questions.
 Return only the questions as a numbered list, no extra text."""
 
-            response = client.chat.completions.create(
-                model="gpt-4o-mini",
-                messages=[{"role": "user", "content": prompt}],
-            )
+            response = model.generate_content(prompt)
+            text = response.text
 
-            text = response.choices[0].message.content
             # Split into individual questions
             questions = [line.strip() for line in text.split("\n") if line.strip() and line[0].isdigit()]
             # Clean numbering like "1. ..." -> "..."
@@ -91,12 +90,8 @@ Evaluate the answer on:
 
 Give a score out of 10, then 3-4 lines of constructive feedback on how to improve."""
 
-                    response = client.chat.completions.create(
-                        model="gpt-4o-mini",
-                        messages=[{"role": "user", "content": eval_prompt}],
-                    )
-
-                    feedback = response.choices[0].message.content
+                    response = model.generate_content(eval_prompt)
+                    feedback = response.text
                     st.session_state.feedbacks[idx] = feedback
 
     if st.session_state.feedbacks[idx]:
