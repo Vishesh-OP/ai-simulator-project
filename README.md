@@ -1,120 +1,27 @@
-# AI Interview Simulator
+# 🎤 AI Interview Simulator
 
-An LLM-powered interview practice application built with Python, Streamlit,
-Google Gemini and SQLite. It generates role-specific interview questions,
-evaluates candidate answers using a structured rubric, and stores interview
-history for review.
+An AI-powered mock interview application built with [Streamlit](https://streamlit.io/) and [Google Gemini](https://aistudio.google.com/) that generates role-specific interview questions, evaluates candidate answers against structured rubrics, provides ideal answer outlines and follow-up questions, and stores attempt history in SQLite.
 
 ## Features
 
-- Role, experience, skills, interview type and difficulty configuration
-- AI-generated technical and behavioural questions
-- Structured JSON responses from Gemini
-- Answer evaluation across relevance, accuracy, depth and clarity
-- Weighted score calculated in Python
-- SQLite storage for interviews and answers
-- Performance dashboard and interview history
-- Downloadable JSON report
-- Basic automated tests
+- Role- and experience-level-tailored question generation (Technical, Behavioral, System Design, and Situational)
+- Optional job description / key skills context input
+- Structured answer evaluation with overall and category scores out of 10, hiring signal verdicts, strengths, improvement areas, ideal answer outlines, and follow-up probes
+- Local SQLite persistence (`interview_sim.db`) with past attempt history and JSON export
+- Offline Demo Mode fallback when no API key is provided
 
-## Project structure
+## Tech Stack
 
-```text
-ai_interview_simulator/
-├── app.py
-├── interview_engine.py
-├── database.py
-├── requirements.txt
-├── README.md
-├── .env.example
-├── .gitignore
-├── .streamlit/
-│   └── secrets.toml.example
-└── tests/
-    └── test_engine.py
-```
+- **Python**
+- **Streamlit** (interactive UI)
+- **Google Gemini API** (`google-genai` SDK + Pydantic structured outputs)
+- **SQLite** (local attempt tracking)
+- **pytest** (unit and database tests)
 
-## Requirements
+## How to Run Locally
 
-- Python 3.10 or newer
-- A Gemini API key
-- Internet connection for Gemini API calls
-
-## Setup on Windows (VS Code)
-
-1. Extract the project ZIP.
-2. Open the extracted `ai_interview_simulator` folder in VS Code.
-3. Open **Terminal → New Terminal**.
-4. Create a virtual environment:
-
-   ```powershell
-   python -m venv .venv
-   ```
-
-5. Activate it:
-
-   ```powershell
-   .venv\\Scripts\\Activate.ps1
-   ```
-
-   If PowerShell blocks activation, use Command Prompt terminal and run:
-
-   ```cmd
-   .venv\\Scripts\\activate.bat
-   ```
-
-6. Install dependencies:
+1. Clone the repository and open the project folder:
 
    ```bash
-   python -m pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
-
-7. Create a `.env` file by copying `.env.example`, then add your Gemini API key.
-   Alternatively, copy `.streamlit/secrets.toml.example` to
-   `.streamlit/secrets.toml` and add your key there.
-
-8. Start the application:
-
-   ```bash
-   streamlit run app.py
-   ```
-
-## Run tests
-
-```bash
-pytest -v
-```
-
-The tests that call the Gemini API are not included in the default test suite.
-Manual testing with a valid API key is required for end-to-end verification.
-
-## Evaluation rubric
-
-The final score is calculated in Python:
-
-- Relevance: 25%
-- Accuracy: 35%
-- Depth: 25%
-- Clarity: 15%
-
-The LLM supplies the four dimension scores and written feedback. The application
-validates the score ranges and calculates the weighted total itself. LLM
-evaluation is subjective and should be validated against human-rated examples
-before making strong claims about evaluation accuracy.
-
-## Security and privacy
-
-- Never commit `.env` or `.streamlit/secrets.toml`.
-- Do not upload private candidate answers or personal data to a public repository.
-- Candidate answers are sent to the configured Gemini API for evaluation.
-- SQLite stores interview questions, answers and feedback locally in
-  `interviews.db`. Protect this file if it contains personal information.
-
-## Limitations
-
-- This is an LLM-powered application, not a model trained from scratch.
-- The quality of questions and evaluations depends on the model response.
-- The application does not yet parse resumes, use a vector database, or train
-  a machine-learning model.
-- Confirm that the configured Gemini model is available to your API key.
+   git clone [https://github.com/Vishesh-OP/ai-simulator-project.git](https://github.com/Vishesh-OP/ai-simulator-project.git)
+   cd ai-simulator-project
