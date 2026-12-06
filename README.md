@@ -23,5 +23,5 @@ An AI-powered mock interview application built with [Streamlit](https://streamli
 1. Clone the repository and open the project folder:
 
    ```bash
-   git clone [https://github.com/Vishesh-OP/ai-simulator-project.git](https://github.com/Vishesh-OP/ai-simulator-project.git)
+  git clone https://github.com/Vishesh-OP/ai-simulator-project.git
    cd ai-simulator-project
